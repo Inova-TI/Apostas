@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mines Game | Lucky Mines Casino</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body class="bg-gray-900 text-white">
+    <custom-navbar></custom-navbar>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Game Area -->
+            <div class="lg:w-2/3">
+                <div class="bg-gray-800 rounded-xl p-6 mb-6">
+                    <h2 class="text-2xl font-bold mb-4">MINES</h2>
+                    <div id="game-board" class="grid grid-cols-5 gap-2 mb-6">
+                        <!-- Cells will be generated here -->
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="text-sm text-gray-400">
+                            <div>Bombs: <span id="bomb-count" class="text-white">5</span></div>
+                            <div>Gems: <span id="gem-count" class="text-white">20</span></div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="text-sm text-gray-400">Multiplier</div>
+                            <div class="text-2xl font-bold text-red-500">1.00x</div>
+                        </div>
+                        
+                        <button id="cash-out-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-full text-sm transition-all duration-300 hidden">
+                            Cash Out
+                        </button>
+                        
+                        <button id="start-game-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-full text-sm transition-all duration-300">
+                            Start Game
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Betting Panel -->
+            <div class="lg:w-1/3">
+                <div class="bg-gray-800 rounded-xl p-6 sticky top-4">
+                    <h3 class="text-xl font-bold mb-4">BET PANEL</h3>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Amount</label>
+                        <div class="grid grid-cols-3 gap-2 mb-2">
+                            <button class="bg-gray-700 hover:bg-gray-600 text-white py-2 rounded text-sm transition-all duration-300">$1</button>
+                            <button class="bg-gray-700 hover:bg-gray-600 text-white py-2 rounded text-sm transition-all duration-300">$5</button>
+                            <button class="bg-gray-700 hover:bg-gray-600 text-white py-2 rounded text-sm transition-all duration-300">$10</button>
+                            <button class="bg-gray-700 hover:bg-gray-600 text-white py-2 rounded text-sm transition-all duration-300">$25</button>
+                            <button class="bg-gray-700 hover:bg-gray-600 text-white py-2 rounded text-sm transition-all duration-300">$50</button>
+                            <button class="bg-gray-700 hover:bg-gray-600 text-white py-2 rounded text-sm transition-all duration-300">$100</button>
+                        </div>
+                        <input type="number" value="10.00" class="w-full bg-gray-700 border border-gray-600 text-white rounded py-2 px-3 focus:outline-none focus:ring-2 focus:ring-red-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Bombs</label>
+                        <input type="range" min="1" max="10" value="5" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer mb-2">
+                        <div class="flex justify-between text-sm text-gray-400">
+                            <span>1</span>
+                            <span>2</span>
+                            <span>3</span>
+                            <span>4</span>
+                            <span class="text-red-500 font-bold">5</span>
+                            <span>6</span>
+                            <span>7</span>
+                            <span>8</span>
+                            <span>9</span>
+                            <span>10</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Gems</label>
+                        <input type="range" min="10" max="25" value="20" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer mb-2">
+                        <div class="flex justify-between text-sm text-gray-400">
+                            <span>10</span>
+                            <span>15</span>
+                            <span class="text-green-500 font-bold">20</span>
+                            <span>25</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300 flex items-center justify-center gap-2">
+                        <i data-feather="zap"></i> Place Bet
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game History -->
+        <div class="mt-8 bg-gray-800 rounded-xl p-6">
+            <h3 class="text-xl font-bold mb-4">RECENT GAMES</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="text-gray-400 text-left border-b border-gray-700">
+                            <th class="pb-2">Player</th>
+                            <th class="pb-2">Bet</th>
+                            <th class="pb-2">Multiplier</th>
+                            <th class="pb-2">Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-700 hover:bg-gray-700/50">
+                            <td class="py-3">User123</td>
+                            <td>$10.00</td>
+                            <td class="text-green-500">5.43x</td>
+                            <td class="text-green-500">+$54.30</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-700/50">
+                            <td class="py-3">Winner456</td>
+                            <td>$5.00</td>
+                            <td class="text-green-500">3.21x</td>
+                            <td class="text-green-500">+$16.05</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-700/50">
+                            <td class="py-3">Player789</td>
+                            <td>$25.00</td>
+                            <td class="text-red-500">0.00x</td>
+                            <td class="text-red-500">-$25.00</td>
+                        </tr>
+                        <tr class="border-b border-gray-700 hover:bg-gray-700/50">
+                            <td class="py-3">Lucky1</td>
+                            <td>$50.00</td>
+                            <td class="text-green-500">8.76x</td>
+                            <td class="text-green-500">+$438.00</td>
+                        </tr>
+                        <tr class="hover:bg-gray-700/50">
+                            <td class="py-3">MinerX</td>
+                            <td>$10.00</td>
+                            <td class="text-green-500">2.15x</td>
+                            <td class="text-green-500">+$21.50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <!-- Scripts -->
+    <script src="components/navbar.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="components/auth-modal.js"></script>
+    <script src="script.js"></script>
+    <script src="mines-game.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
